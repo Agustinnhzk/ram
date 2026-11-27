@@ -1,15 +1,17 @@
 import { cacheLife } from "next/cache";
-import { gruposDeServicios, modelosDePc, quienesSomos, taller } from "./datos-de-ejemplo";
+import { gruposDeServicios, quienesSomos, taller } from "./datos-de-ejemplo";
 import type {
   Categoria,
   Componente,
   Disponibilidad,
   FiltrosCatalogo,
+  OrdenCatalogo,
   GrupoDeServicios,
   ModeloDePc,
   Producto,
   Promocion,
   QuienesSomos,
+  Resena,
   Taller,
   Trabajo,
 } from "./tipos";
@@ -129,7 +131,20 @@ export async function buscarProductos(filtros: FiltrosCatalogo): Promise<Product
   if (filtros.condicion) parametros.set("condicion", filtros.condicion);
   if (filtros.q) parametros.set("q", filtros.q);
   const productos = await conStock(await desdeLaApi<Producto[]>(`/api/publico/productos${parametros.size ? `?${parametros}` : ""}`));
-  return filtros.oferta ? productos.filter((p) => p.precioAnterior !== null) : productos;
+  const filtrados = filtros.oferta ? productos.filter((p) => p.precioAnterior !== null) : productos;
+  return filtros.orden ? ordenarPorPrecio(filtrados, filtros.orden) : filtrados;
+}
+
+/**
+ * Por el precio que se cobra hoy (si está en oferta, el de oferta). Los "Consultar precio" van siempre al final,
+ * en los dos sentidos: no tienen un número con qué compararlos. Con el mismo precio queda el orden del catálogo.
+ */
+function ordenarPorPrecio(productos: Producto[], orden: OrdenCatalogo): Producto[] {
+  const signo = orden === "menor-precio" ? 1 : -1;
+  return [...productos].sort((a, b) => {
+    if (a.precio === null || b.precio === null) return (a.precio === null ? 1 : 0) - (b.precio === null ? 1 : 0);
+    return signo * (a.precio - b.precio);
+  });
 }
 
 /** null si no existe o no está publicado (la página muestra "no encontrado"). */
@@ -211,11 +226,18 @@ export async function obtenerComponentes(): Promise<Componente[]> {
   return conStock(await desdeLaApi<Componente[]>("/api/publico/componentes"));
 }
 
-/** Futuro: GET /api/publico/modelos-de-pc. */
+/** Las PC prearmadas de Armá tu PC: se eligen desde el sistema (ADR-019). Un modelo sin piezas no se muestra. */
 export async function obtenerModelosDePc(): Promise<ModeloDePc[]> {
   "use cache";
-  cacheLife("hours");
-  return modelosDePc;
+  cacheLife(DATOS_FRESCOS);
+  return desdeLaApi<ModeloDePc[]>("/api/publico/modelos-de-pc");
+}
+
+/** Las reseñas que el taller publicó desde el sistema, de la más nueva a la más vieja (ADR-019). */
+export async function obtenerResenas(): Promise<Resena[]> {
+  "use cache";
+  cacheLife(DATOS_FRESCOS);
+  return desdeLaApi<Resena[]>("/api/publico/resenas");
 }
 
 export type {
@@ -225,12 +247,14 @@ export type {
   Disponibilidad,
   FormatoMother,
   FiltrosCatalogo,
+  OrdenCatalogo,
   GrupoDeServicios,
   IconoDeServicio,
   ModeloDePc,
   Producto,
   Promocion,
   QuienesSomos,
+  Resena,
   Servicio,
   Taller,
   TipoComponente,

@@ -13,6 +13,7 @@ import {
   IconoPc,
   IconoWhatsApp,
 } from "@/components/Iconos";
+import { PedirResena } from "@/components/PedirResena";
 import { obtenerServicios, obtenerTaller, type IconoDeServicio, type Servicio } from "@/lib/api";
 import { linkWhatsApp } from "@/lib/whatsapp";
 
@@ -140,6 +141,8 @@ export default async function Pagina() {
           </p>
         )}
       </section>
+
+      <PedirResena taller={taller} className="mt-8" />
     </main>
   );
 }

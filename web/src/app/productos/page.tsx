@@ -102,6 +102,24 @@ async function Catalogo({ parametros }: { parametros: ParametrosDeUrl }) {
             },
           ]}
         />
+
+        <Opciones
+          etiqueta="Ordenar"
+          verbo="Ordenar por"
+          opciones={[
+            { texto: "Destacados", url: urlDelCatalogo({ ...filtros, orden: undefined }), activa: !filtros.orden },
+            {
+              texto: "Menor precio",
+              url: urlDelCatalogo({ ...filtros, orden: "menor-precio" }),
+              activa: filtros.orden === "menor-precio",
+            },
+            {
+              texto: "Mayor precio",
+              url: urlDelCatalogo({ ...filtros, orden: "mayor-precio" }),
+              activa: filtros.orden === "mayor-precio",
+            },
+          ]}
+        />
       </div>
 
       <section aria-labelledby="resultados" className="mt-10">
@@ -155,6 +173,7 @@ function Buscador({ filtros }: { filtros: FiltrosCatalogo }) {
         />
         {filtros.categoria && <input type="hidden" name="categoria" value={filtros.categoria} />}
         {filtros.condicion && <input type="hidden" name="condicion" value={filtros.condicion} />}
+        {filtros.orden && <input type="hidden" name="orden" value={filtros.orden} />}
         <button type="submit" className="p-3 text-oro hover:text-oro-claro" aria-label="Buscar">
           <IconoLupa className="size-5" />
         </button>
@@ -170,10 +189,10 @@ type Opcion = { texto: string; url: string; activa: boolean };
  * compartir, y Google lo sigue. aria-current marca la elegida para los lectores de pantalla.
  * scroll={false}: al cambiar de filtro la página no salta arriba de todo.
  */
-function Opciones({ etiqueta, opciones }: { etiqueta: string; opciones: Opcion[] }) {
+function Opciones({ etiqueta, verbo = "Filtrar por", opciones }: { etiqueta: string; verbo?: string; opciones: Opcion[] }) {
   return (
     // En el celular la etiqueta va arriba y las opciones bajan de renglón: así siempre se ve la elegida.
-    <nav aria-label={`Filtrar por ${etiqueta.toLowerCase()}`} className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+    <nav aria-label={verbo === "Filtrar por" ? `Filtrar por ${etiqueta.toLowerCase()}` : verbo} className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
       <span className="shrink-0 text-sm text-suave sm:w-20">{etiqueta}</span>
       <ul className="flex flex-wrap gap-2">
         {opciones.map((o) => (

@@ -4,9 +4,10 @@ import Link from "next/link";
 import { CarruselPromociones } from "@/components/CarruselPromociones";
 import { DatosEstructurados } from "@/components/DatosEstructurados";
 import { IconoDomicilio, IconoEscudo, IconoNotebook } from "@/components/Iconos";
+import { SeccionResenas } from "@/components/SeccionResenas";
 import { TarjetaProducto } from "@/components/TarjetaProducto";
 import { TarjetaTrabajo } from "@/components/TarjetaTrabajo";
-import { obtenerProductosDestacados, obtenerPromociones, obtenerTaller, obtenerTrabajos } from "@/lib/api";
+import { obtenerProductosDestacados, obtenerPromociones, obtenerResenas, obtenerTaller, obtenerTrabajos } from "@/lib/api";
 import { urlCompleta } from "@/lib/sitio";
 import { linkWhatsApp } from "@/lib/whatsapp";
 
@@ -48,11 +49,12 @@ const servicios = [
 ];
 
 export default async function Inicio() {
-  const [taller, promociones, productos, trabajos] = await Promise.all([
+  const [taller, promociones, productos, trabajos, resenas] = await Promise.all([
     obtenerTaller(),
     obtenerPromociones(),
     obtenerProductosDestacados(),
     obtenerTrabajos(),
+    obtenerResenas(),
   ]);
 
   // Le dice a Google que somos un negocio local: nombre, teléfono, zona y redes.
@@ -195,6 +197,9 @@ export default async function Inicio() {
           </div>
         </section>
       )}
+
+      {/* Reseñas: las que el taller publica desde el sistema (ADR-019). Sin ninguna, no aparece. */}
+      <SeccionResenas resenas={resenas} taller={taller} />
 
       <section className="mx-auto mt-20 max-w-6xl px-4 sm:px-6" aria-labelledby="titulo-productos">
         <div className="flex flex-wrap items-end justify-between gap-3">

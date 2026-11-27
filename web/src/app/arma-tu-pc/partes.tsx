@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ComponentType } from "react";
 import { BotonAgregarAlCarrito } from "@/components/BotonAgregarAlCarrito";
@@ -34,6 +35,7 @@ import {
   type Paso,
 } from "@/lib/arma-tu-pc";
 import { formatearPrecio } from "@/lib/formato";
+import { esImagenDeLaApi } from "@/lib/imagenes";
 import { urlCompleta } from "@/lib/sitio";
 import { linkWhatsApp } from "@/lib/whatsapp";
 
@@ -77,10 +79,19 @@ export function Inicio({ modelos, componentes }: { modelos: ModeloDePc[]; compon
       <div className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
         {modelos.map((modelo) => {
           const armado = armadoDesdeModelo(modelo, componentes);
+          // Un modelo sin piezas (recién creado, o con piezas que ya no existen) no se muestra: sería una tarjeta en $ 0.
+          if (Object.keys(armado.piezas).length === 0) return null;
           const { total } = revisarArmado(armado);
           const destacadas: TipoComponente[] = ["cpu", "gpu", "ram"];
+          // La foto del gabinete es la que mejor representa a la PC armada.
+          const foto = armado.piezas.gabinete?.miniatura;
           return (
             <article key={modelo.slug} className="flex flex-col rounded-xl border border-borde bg-superficie p-6">
+              {foto && (
+                <div className="relative mb-4 aspect-[4/3] overflow-hidden rounded-lg bg-white">
+                  <Image src={foto} alt="" fill sizes="(min-width: 1024px) 16rem, 50vw" className="object-contain p-2" unoptimized={esImagenDeLaApi(foto)} />
+                </div>
+              )}
               <h3 className="text-2xl text-oro-claro">{modelo.nombre}</h3>
               <p className="mt-2 text-sm text-suave">{modelo.descripcion}</p>
               <ul className="mt-4 space-y-1.5 text-sm text-principal">
@@ -251,6 +262,7 @@ export function PasoDeEleccion({ tipo, armado, componentes }: { tipo: TipoCompon
                 nombre={c.nombre}
                 detalles={c.detalles}
                 precio={c.precio}
+                imagen={c.miniatura}
                 stock={c.stock}
               />
             );
@@ -311,6 +323,8 @@ function Opcion(props: {
   nombre: string;
   detalles: string[];
   precio: number | null;
+  /** La foto del componente. Sin foto, se ve el ícono del tipo. */
+  imagen?: string;
   stock?: Disponibilidad | null;
 }) {
   const Icono = iconos[props.tipo];
@@ -326,7 +340,21 @@ function Opcion(props: {
         }`}
       >
         <div className="flex items-start justify-between gap-3">
-          <Icono className="size-8 text-oro" />
+          {props.imagen ? (
+            // Fondo blanco: las fotos de componentes suelen ser de fondo blanco y así no se ve un recuadro.
+            <div className="relative aspect-[4/3] w-28 shrink-0 overflow-hidden rounded-lg bg-white sm:w-32">
+              <Image
+                src={props.imagen}
+                alt=""
+                fill
+                sizes="8rem"
+                className="object-contain p-1.5"
+                unoptimized={esImagenDeLaApi(props.imagen)}
+              />
+            </div>
+          ) : (
+            <Icono className="size-8 text-oro" />
+          )}
           {props.elegida && (
             <span className="inline-flex items-center gap-1 rounded-full bg-oro px-2.5 py-0.5 text-xs font-semibold text-negro">
               <IconoCheck className="size-3.5" />
@@ -352,6 +380,16 @@ function Opcion(props: {
 }
 
 // ─── Resumen ──────────────────────────────────────────────────────────────────────────────
+
+/** La foto chica de la pieza elegida, o el ícono del tipo si no tiene foto (o si no se eligió nada). */
+function Miniatura({ imagen, Icono }: { imagen?: string; Icono: ComponentType<{ className?: string }> }) {
+  if (!imagen) return <Icono className="size-7 shrink-0 text-oro" />;
+  return (
+    <div className="relative size-12 shrink-0 overflow-hidden rounded-md bg-white">
+      <Image src={imagen} alt="" fill sizes="3rem" className="object-contain p-0.5" unoptimized={esImagenDeLaApi(imagen)} />
+    </div>
+  );
+}
 
 export function Resumen({ armado, whatsapp, precioArmado }: { armado: Armado; whatsapp: string; precioArmado: number | null }) {
   const revision = revisarArmado(armado);
@@ -385,7 +423,7 @@ export function Resumen({ armado, whatsapp, precioArmado }: { armado: Armado; wh
             (tipo === "gpu" && armado.sinPlacaDeVideo) || estaSalteado(armado, tipo) ? 0 : (armado.piezas[tipo]?.precio ?? null);
           return (
             <li key={tipo} className="flex items-center gap-4 px-4 py-4 sm:px-5">
-              <Icono className="size-7 shrink-0 text-oro" />
+              <Miniatura imagen={estaSalteado(armado, tipo) ? undefined : armado.piezas[tipo]?.miniatura} Icono={Icono} />
               <div className="min-w-0 flex-1">
                 <p className="text-xs tracking-wide text-suave uppercase">{nombre}</p>
                 <p className={eleccion ? "text-principal" : "text-oro"}>{eleccion ?? "Falta elegir"}</p>

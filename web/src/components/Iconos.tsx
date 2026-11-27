@@ -211,3 +211,12 @@ export function IconoFuente({ className }: Props) {
     </svg>
   );
 }
+
+/** Estrella rellena (las de las reseñas). vacia: solo el contorno, para las que faltan hasta 5. */
+export function IconoEstrella({ className, vacia = false }: Props & { vacia?: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} {...base} fill={vacia ? "none" : "currentColor"}>
+      <path d="m12 3.5 2.6 5.3 5.9.9-4.25 4.1 1 5.85L12 16.9l-5.25 2.75 1-5.85L3.5 9.7l5.9-.9Z" />
+    </svg>
+  );
+}

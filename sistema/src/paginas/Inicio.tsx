@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { useSesion } from "../api/sesion";
-import { IconoCaja, IconoCamara, IconoCarrito, IconoEtiqueta, IconoHerramienta, IconoMegafono, IconoPersonas, IconoProductos, IconoReloj } from "../componentes/Iconos";
+import { IconoCaja, IconoCamara, IconoCarrito, IconoEstrella, IconoEtiqueta, IconoHerramienta, IconoMegafono, IconoPc, IconoPersonas, IconoProductos, IconoReloj } from "../componentes/Iconos";
 
 const ACCESOS = [
   { titulo: "Reparaciones", texto: "Ingresos, diagnósticos, presupuestos y salidas.", Icono: IconoHerramienta, ruta: "/reparaciones" },
@@ -8,6 +8,8 @@ const ACCESOS = [
   { titulo: "Productos", texto: "Cargá productos y componentes con fotos y ofertas.", Icono: IconoProductos, ruta: "/productos" },
   { titulo: "Precios", texto: "Actualizá precios uno por uno o con un aumento por porcentaje.", Icono: IconoEtiqueta, ruta: "/precios" },
   { titulo: "Promociones", texto: "Los flyers del inicio de la tienda y los productos en oferta.", Icono: IconoMegafono, ruta: "/promociones" },
+  { titulo: "Armá tu PC", texto: "Las PC prearmadas: elegí las piezas de cada modelo.", Icono: IconoPc, ruta: "/arma-tu-pc" },
+  { titulo: "Reseñas", texto: "Las reseñas de Google que se muestran en el inicio de la tienda.", Icono: IconoEstrella, ruta: "/resenas" },
   { titulo: "Clientes", texto: "Datos, notas, reparaciones y compras de cada cliente.", Icono: IconoPersonas, ruta: "/clientes" },
   { titulo: "Stock", texto: "Cuánto hay de cada producto, reservas e historial.", Icono: IconoCaja, ruta: "/stock" },
   { titulo: "Instalaciones", texto: "Visitas, presupuestos e instalaciones de cámaras y alarmas.", Icono: IconoCamara, ruta: "/instalaciones" },

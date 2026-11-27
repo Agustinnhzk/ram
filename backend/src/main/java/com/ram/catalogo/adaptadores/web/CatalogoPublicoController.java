@@ -146,17 +146,23 @@ class CatalogoPublicoController {
         }
     }
 
-    /** NON_NULL: los datos que no corresponden al tipo (el socket de una fuente) no se mandan. */
+    /**
+     * NON_NULL: los datos que no corresponden al tipo (el socket de una fuente) no se mandan, y tampoco las fotos
+     * de un componente que todavía no tiene.
+     *
+     * @param miniatura la foto principal en chico (600 px), para las opciones de Armá tu PC
+     */
     @JsonInclude(JsonInclude.Include.NON_NULL)
     record ComponenteJson(String id, String slug, String tipo, String nombre, Long precio, List<String> detalles,
                           String socket, String tipoRam, String formato, List<String> formatosSoportados,
-                          Integer consumoW, Integer potenciaW, Boolean graficosIntegrados) {
+                          Integer consumoW, Integer potenciaW, Boolean graficosIntegrados, String miniatura) {
         static ComponenteJson de(DatosProducto p) {
             DatosTecnicos t = p.tecnicos();
+            List<String> chicas = imagenesDe(p, true);
             return new ComponenteJson(p.id().toString(), p.slug(), minusculas(t.tipo()), p.nombre(), p.precioVigente(),
                     p.caracteristicas(), t.socket(), t.tipoRam() == null ? null : t.tipoRam().name(), textoDeFormato(t.formato()),
                     t.formatosSoportados().isEmpty() ? null : t.formatosSoportados().stream().map(CatalogoPublicoController::textoDeFormato).toList(),
-                    t.consumoW(), t.potenciaW(), t.graficosIntegrados());
+                    t.consumoW(), t.potenciaW(), t.graficosIntegrados(), chicas.isEmpty() ? null : chicas.getFirst());
         }
     }
 }

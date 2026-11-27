@@ -27,6 +27,11 @@ export type Taller = {
    * null = todavía no está: el pie no muestra nada (un recuadro vacío hace parecer el sitio sin terminar).
    */
   dataFiscal: { qr: string; enlace: string } | null;
+  /**
+   * Para pedir reseñas en Google: el link que da el Perfil de Empresa ("Pedir reseñas") y su QR.
+   * null = no se muestra. Si cambia el link, hay que generar el QR de nuevo (public/marca/qr-resena.svg).
+   */
+  resenaGoogle: { enlace: string; qr: string } | null;
 };
 
 /**
@@ -92,7 +97,11 @@ export type FiltrosCatalogo = {
   q?: string;
   /** Solo los que están en oferta. */
   oferta?: boolean;
+  /** Sin orden: el del catálogo (destacados). Por precio, cuenta el que se cobra hoy (con la oferta). */
+  orden?: OrdenCatalogo;
 };
+
+export type OrdenCatalogo = "menor-precio" | "mayor-precio";
 
 /** Las piezas de una PC, en el orden en que se eligen en Armá tu PC. */
 export type TipoComponente = "cpu" | "mother" | "ram" | "gpu" | "almacenamiento" | "fuente" | "gabinete";
@@ -126,6 +135,8 @@ export type Componente = {
   consumoW?: number;
   potenciaW?: number;
   graficosIntegrados?: boolean;
+  /** La foto principal en chico (600 px). No viene si el componente todavía no tiene foto. */
+  miniatura?: string;
   stock: Disponibilidad | null;
 };
 
@@ -138,6 +149,17 @@ export type ModeloDePc = {
   nombre: string;
   descripcion: string;
   componentes: Partial<Record<TipoComponente, string>>;
+};
+
+/** Una reseña de un cliente, cargada desde el sistema (copiada de Google). */
+export type Resena = {
+  /** Como firmó: "Laura G." */
+  autor: string;
+  /** De 1 a 5. */
+  estrellas: number;
+  texto: string;
+  /** "2026-11-20" */
+  fecha: string;
 };
 
 /** Qué dibujo acompaña a un servicio. La web tiene un ícono para cada uno de estos nombres. */

@@ -149,3 +149,23 @@ export function IconoUbicacion({ className }: Props) {
     </svg>
   );
 }
+
+/** Un gabinete de PC: las PC prearmadas de Armá tu PC. */
+export function IconoPc({ className }: Props) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} {...base}>
+      <rect x="6" y="2.5" width="12" height="19" rx="1.5" />
+      <circle cx="12" cy="14.5" r="3" />
+      <path d="M9 6h6" />
+    </svg>
+  );
+}
+
+/** Una estrella: las reseñas de clientes. relleno: para mostrar cuántas estrellas tiene una reseña. */
+export function IconoEstrella({ className, relleno = false }: Props & { relleno?: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} {...base} fill={relleno ? "currentColor" : "none"}>
+      <path d="m12 3.5 2.6 5.3 5.9.9-4.25 4.1 1 5.85L12 16.9l-5.25 2.75 1-5.85L3.5 9.7l5.9-.9Z" />
+    </svg>
+  );
+}

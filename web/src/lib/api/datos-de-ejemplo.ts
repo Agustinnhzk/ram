@@ -1,4 +1,4 @@
-import type { GrupoDeServicios, ModeloDePc, QuienesSomos, Taller } from "./tipos";
+import type { GrupoDeServicios, QuienesSomos, Taller } from "./tipos";
 
 /**
  * Lo que todavía no está en el backend: datos del taller, servicios, quiénes somos y modelos de Armá tu PC.
@@ -24,6 +24,8 @@ export const taller: Taller = {
   zonas: ["Rosario"],
   // El QR de Data Fiscal de ARCA. Cuando lo tengas: { qr: "/marca/data-fiscal.png", enlace: "<link que da ARCA>" }
   dataFiscal: null,
+  // El link de "Pedir reseñas" del Perfil de Empresa de Google y su QR (aparecen en Servicios y en el inicio).
+  resenaGoogle: { enlace: "https://g.page/r/CdX9NDXz_sq8EBM/review", qr: "/marca/qr-resena.svg" },
 };
 
 
@@ -144,47 +146,3 @@ export const quienesSomos: QuienesSomos = {
   ],
 };
 
-
-export const modelosDePc: ModeloDePc[] = [
-  {
-    slug: "oficina",
-    nombre: "Oficina y estudio",
-    descripcion: "Para trabajar, estudiar y navegar sin trabas. Sin placa de video: usa los gráficos del procesador.",
-    componentes: {
-      cpu: "core-i3-12100",
-      mother: "h610m",
-      ram: "ddr4-8gb",
-      almacenamiento: "ssd-nvme-500gb",
-      fuente: "fuente-500w",
-      gabinete: "gabinete-matx",
-    },
-  },
-  {
-    slug: "gamer-inicial",
-    nombre: "Gamer inicial",
-    descripcion: "Para jugar en 1080p los juegos más populares.",
-    componentes: {
-      cpu: "ryzen-5-5600",
-      mother: "a520m",
-      ram: "ddr4-16gb",
-      gpu: "rtx-3050",
-      almacenamiento: "ssd-nvme-1tb",
-      fuente: "fuente-500w",
-      gabinete: "gabinete-matx",
-    },
-  },
-  {
-    slug: "gamer-avanzada",
-    nombre: "Gamer avanzada",
-    descripcion: "Para jugar en 1440p con todo al máximo, y para streaming o edición.",
-    componentes: {
-      cpu: "ryzen-7-7800x3d",
-      mother: "b650",
-      ram: "ddr5-32gb",
-      gpu: "rtx-4070-super",
-      almacenamiento: "ssd-nvme-1tb",
-      fuente: "fuente-750w",
-      gabinete: "gabinete-atx-flujo",
-    },
-  },
-];

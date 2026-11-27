@@ -1,6 +1,7 @@
 package com.ram.catalogo.adaptadores.web;
 
 import com.ram.archivos.ArchivoInvalidoException;
+import com.ram.catalogo.ModeloDePcNoEncontradoException;
 import com.ram.catalogo.ProductoNoEncontradoException;
 import com.ram.catalogo.SinPermisoException;
 import org.springframework.http.HttpStatus;
@@ -15,7 +16,8 @@ import java.util.Map;
  * Cómo se responden los errores del catálogo. assignableTypes: aplica SOLO a los controllers
  * de este módulo, así no cambia cómo responden los demás.
  */
-@RestControllerAdvice(assignableTypes = {CatalogoPublicoController.class, PreciosController.class, ProductosController.class})
+@RestControllerAdvice(assignableTypes = {CatalogoPublicoController.class, PreciosController.class, ProductosController.class,
+        ModelosDePcController.class})
 class ErroresDeCatalogo {
 
     /** Datos inválidos (los rechaza el dominio: precio negativo, porcentaje fuera de rango) → 400 con el motivo. */
@@ -38,6 +40,11 @@ class ErroresDeCatalogo {
     @ExceptionHandler(ProductoNoEncontradoException.class)
     ResponseEntity<Map<String, String>> noEncontrado() {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", "producto_no_encontrado"));
+    }
+
+    @ExceptionHandler(ModeloDePcNoEncontradoException.class)
+    ResponseEntity<Map<String, String>> modeloNoEncontrado() {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", "modelo_no_encontrado"));
     }
 
     /** Está logueado pero no le corresponde (un técnico cambiando precios) → 403, no 401. */

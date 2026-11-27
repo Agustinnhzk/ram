@@ -1,10 +1,13 @@
 package com.ram.catalogo.adaptadores.config;
 
 import com.ram.catalogo.Catalogo;
+import com.ram.catalogo.ModelosDePc;
 import com.ram.catalogo.aplicacion.FotosDeProductos;
 import com.ram.catalogo.aplicacion.HistorialDePrecios;
+import com.ram.catalogo.aplicacion.ModelosDePcRepositorio;
 import com.ram.catalogo.aplicacion.ProductosRepositorio;
 import com.ram.catalogo.aplicacion.ServicioCatalogo;
+import com.ram.catalogo.aplicacion.ServicioModelosDePc;
 import com.ram.usuarios.SesionActual;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -31,5 +34,15 @@ class CatalogoConfig {
         ServicioCatalogo servicio = new ServicioCatalogo(productos, historial, fotos, sesion, Clock.systemUTC(),
                 ZoneId.of("America/Argentina/Buenos_Aires"));
         return new CatalogoTransaccional(servicio, escritura, lectura);
+    }
+
+    /** Las PC prearmadas de Armá tu PC (ADR-019). Usan el catálogo para revisar que cada pieza sea un componente. */
+    @Bean
+    ModelosDePc modelosDePc(ModelosDePcRepositorio modelos, Catalogo catalogo, SesionActual sesion,
+                            PlatformTransactionManager transacciones) {
+        TransactionTemplate escritura = new TransactionTemplate(transacciones);
+        TransactionTemplate lectura = new TransactionTemplate(transacciones);
+        lectura.setReadOnly(true);
+        return new ModelosDePcTransaccional(new ServicioModelosDePc(modelos, catalogo, sesion), escritura, lectura);
     }
 }
