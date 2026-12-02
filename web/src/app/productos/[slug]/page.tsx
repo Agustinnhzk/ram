@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BotonAgregarAlCarrito } from "@/components/BotonAgregarAlCarrito";
+import { CotizarInstalacion } from "@/components/CotizarInstalacion";
 import { EstadoDeStock, sinStock } from "@/components/EstadoDeStock";
-import { IconoCheck, IconoDomicilio, IconoEscudo, IconoWhatsApp } from "@/components/Iconos";
+import { IconoCheck, IconoEscudo, IconoWhatsApp } from "@/components/Iconos";
 import { DatosEstructurados } from "@/components/DatosEstructurados";
 import { GaleriaDeFotos } from "@/components/GaleriaDeFotos";
 import { PrecioConOferta } from "@/components/PrecioConOferta";
 import { TarjetaProducto } from "@/components/TarjetaProducto";
-import { obtenerCategorias, obtenerProducto, obtenerRelacionados, obtenerSlugsDeProductos, obtenerTaller } from "@/lib/api";
+import { obtenerCategorias, obtenerInstalaciones, obtenerProducto, obtenerRelacionados, obtenerSlugsDeProductos, obtenerTaller } from "@/lib/api";
 import { urlDelCatalogo } from "@/lib/catalogo";
 import { urlCompleta } from "@/lib/sitio";
 import { linkWhatsApp } from "@/lib/whatsapp";
@@ -52,12 +53,15 @@ export default async function Pagina({ params }: PageProps<"/productos/[slug]">)
   // Slug que no existe (link viejo, error de tipeo): página "no encontrado" con código 404.
   if (!producto) notFound();
 
-  const [taller, categorias, relacionados] = await Promise.all([
+  const [taller, categorias, relacionados, instalaciones] = await Promise.all([
     obtenerTaller(),
     obtenerCategorias(),
     obtenerRelacionados(producto),
+    obtenerInstalaciones(),
   ]);
   const categoria = categorias.find((c) => c.slug === producto.categoria);
+  // "Quiero la instalación" (ADR-020): solo en categorías que se instalan a domicilio.
+  const instalacion = categoria?.conInstalacion ? instalaciones.find((i) => i.categoria === categoria.slug) : undefined;
   const reacondicionado = producto.condicion === "reacondicionado";
   const parrafos = producto.descripcion.split("\n\n");
 
@@ -152,13 +156,19 @@ export default async function Pagina({ params }: PageProps<"/productos/[slug]">)
                 Garantía de {producto.garantiaMeses} meses
               </li>
             )}
-            {categoria?.conInstalacion && (
-              <li className="flex items-center gap-3 text-principal">
-                <IconoDomicilio className="size-6 shrink-0 text-oro" />
-                Lo instalamos en tu casa o negocio en {taller.ciudad} y alrededores
-              </li>
-            )}
           </ul>
+
+          {categoria?.conInstalacion && (
+            <CotizarInstalacion
+              producto={producto.nombre}
+              enlace={urlCompleta(`/productos/${producto.slug}`)}
+              whatsapp={taller.whatsapp}
+              ciudad={taller.ciudad}
+              // Una categoría recién marcada "se instala" y todavía sin configurar: preguntas generales, sin precio.
+              cuestionario={instalacion?.cuestionario ?? "GENERAL"}
+              desde={instalacion?.desde ?? null}
+            />
+          )}
         </div>
       </div>
 

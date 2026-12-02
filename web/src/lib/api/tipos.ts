@@ -106,7 +106,7 @@ export type OrdenCatalogo = "menor-precio" | "mayor-precio";
 /** Las piezas de una PC, en el orden en que se eligen en Armá tu PC. */
 export type TipoComponente = "cpu" | "mother" | "ram" | "gpu" | "almacenamiento" | "fuente" | "gabinete";
 
-export type TipoRam = "DDR4" | "DDR5";
+export type TipoRam = "DDR3" | "DDR4" | "DDR5";
 export type FormatoMother = "ATX" | "mATX";
 
 /**
@@ -149,6 +149,18 @@ export type ModeloDePc = {
   nombre: string;
   descripcion: string;
   componentes: Partial<Record<TipoComponente, string>>;
+};
+
+/** Qué preguntas se le hacen al cliente en "Quiero la instalación" (las preguntas están en lib/instalacion.ts). */
+export type Cuestionario = "CAMARAS" | "ALARMAS" | "CAMARAS_Y_ALARMAS" | "GENERAL";
+
+/** Cómo se cotiza la instalación de una categoría que se instala a domicilio (ADR-020). */
+export type InstalacionDeCategoria = {
+  categoria: string;
+  nombreCategoria: string;
+  cuestionario: Cuestionario;
+  /** Precio de referencia ("Instalación desde $ X"). null = no se muestra precio. */
+  desde: number | null;
 };
 
 /** Una reseña de un cliente, cargada desde el sistema (copiada de Google). */

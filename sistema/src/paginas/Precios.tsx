@@ -7,6 +7,7 @@ import { DialogoAumento } from "./precios/DialogoAumento";
 import { DialogoHistorial } from "./precios/DialogoHistorial";
 import { FilaDePrecio } from "./precios/FilaDePrecio";
 import { TarjetaArmado } from "./precios/TarjetaArmado";
+import { TarjetaInstalacion } from "./precios/TarjetaInstalacion";
 
 /**
  * /precios — todos los productos con su precio, agrupados por categoría.
@@ -66,6 +67,7 @@ export function Precios() {
       </div>
 
       <TarjetaArmado esDueno={esDueno} />
+      <TarjetaInstalacion esDueno={esDueno} />
 
       <div className="mt-6 flex flex-wrap gap-3">
         <div className="flex min-w-60 flex-1 items-center rounded-full border border-borde bg-superficie pl-4 focus-within:border-oro">

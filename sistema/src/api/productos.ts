@@ -4,7 +4,7 @@ import { enviarFormulario, pedir } from "./cliente";
 /** Las formas del JSON de /api/sistema/productos y /api/sistema/categorias (ver ProductosController, ADR-013). */
 
 export type TipoComponente = "CPU" | "MOTHER" | "RAM" | "GPU" | "ALMACENAMIENTO" | "FUENTE" | "GABINETE";
-export type TipoRam = "DDR4" | "DDR5";
+export type TipoRam = "DDR3" | "DDR4" | "DDR5";
 export type FormatoMother = "ATX" | "MATX";
 export type Condicion = "NUEVO" | "REACONDICIONADO";
 

@@ -240,6 +240,7 @@ function DatosTecnicos({ tecnicos, alCambiar }: { tecnicos: Tecnicos | null; alC
                 <option value="" disabled>
                   Elegí…
                 </option>
+                <option value="DDR3">DDR3</option>
                 <option value="DDR4">DDR4</option>
                 <option value="DDR5">DDR5</option>
               </select>

@@ -34,7 +34,7 @@ final class DatosTecnicosValidos {
             }
             case RAM -> {
                 if (t.tipoRam() == null) {
-                    throw new IllegalArgumentException("Falta el tipo de memoria (DDR4 o DDR5)");
+                    throw new IllegalArgumentException("Falta el tipo de memoria (DDR3, DDR4 o DDR5)");
                 }
                 yield new DatosTecnicos(t.tipo(), null, t.tipoRam(), null, List.of(), null, null, false);
             }

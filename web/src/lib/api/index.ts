@@ -5,6 +5,7 @@ import type {
   Componente,
   Disponibilidad,
   FiltrosCatalogo,
+  InstalacionDeCategoria,
   OrdenCatalogo,
   GrupoDeServicios,
   ModeloDePc,
@@ -233,6 +234,13 @@ export async function obtenerModelosDePc(): Promise<ModeloDePc[]> {
   return desdeLaApi<ModeloDePc[]>("/api/publico/modelos-de-pc");
 }
 
+/** Cómo se cotiza la instalación de cada categoría que se instala a domicilio (ADR-020). */
+export async function obtenerInstalaciones(): Promise<InstalacionDeCategoria[]> {
+  "use cache";
+  cacheLife(DATOS_FRESCOS);
+  return desdeLaApi<InstalacionDeCategoria[]>("/api/publico/instalacion-por-categoria");
+}
+
 /** Las reseñas que el taller publicó desde el sistema, de la más nueva a la más vieja (ADR-019). */
 export async function obtenerResenas(): Promise<Resena[]> {
   "use cache";
@@ -246,7 +254,9 @@ export type {
   Condicion,
   Disponibilidad,
   FormatoMother,
+  Cuestionario,
   FiltrosCatalogo,
+  InstalacionDeCategoria,
   OrdenCatalogo,
   GrupoDeServicios,
   IconoDeServicio,

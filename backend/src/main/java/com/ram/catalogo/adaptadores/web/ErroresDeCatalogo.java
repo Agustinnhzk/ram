@@ -17,7 +17,7 @@ import java.util.Map;
  * de este módulo, así no cambia cómo responden los demás.
  */
 @RestControllerAdvice(assignableTypes = {CatalogoPublicoController.class, PreciosController.class, ProductosController.class,
-        ModelosDePcController.class})
+        ModelosDePcController.class, InstalacionPorCategoriaController.class})
 class ErroresDeCatalogo {
 
     /** Datos inválidos (los rechaza el dominio: precio negativo, porcentaje fuera de rango) → 400 con el motivo. */
