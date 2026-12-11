@@ -8,3 +8,14 @@ export const URL_DEL_SITIO = process.env.URL_DEL_SITIO ?? "http://localhost:3000
 export function urlCompleta(ruta: string): string {
   return new URL(ruta, URL_DEL_SITIO).toString();
 }
+
+/**
+ * Un link de la tienda para mandar por WhatsApp: el completo, con ?ref=wa, así las visitas que lleguen por ahí se
+ * cuentan como de WhatsApp (ADR-021). Solo para links que se comparten: el sitemap, robots y los datos para Google
+ * usan urlCompleta, sin parámetros.
+ */
+export function urlParaCompartir(ruta: string): string {
+  const url = new URL(ruta, URL_DEL_SITIO);
+  url.searchParams.set("ref", "wa");
+  return url.toString();
+}

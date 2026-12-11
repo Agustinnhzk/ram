@@ -251,3 +251,34 @@ export type Trabajo = {
   /** Todas las fotos, en orden, para la galería. */
   imagenes: string[];
 };
+
+/** Qué clase de software es un proyecto (ADR-022). */
+export type TipoDeProyecto = "sitio-web" | "tienda-online" | "sistema-de-gestion" | "punto-de-venta" | "turnos" | "app" | "otro";
+
+/** Un proyecto de software del portfolio (/desarrollo-de-software). Se carga desde el sistema. */
+export type Proyecto = {
+  /** Lo que va en la URL: /desarrollo-de-software/sistema-de-turnos-para-un-consultorio */
+  slug: string;
+  titulo: string;
+  tipo: TipoDeProyecto;
+  /** El cliente o su rubro, como quiso que se muestre ("Consultora de seguridad laboral"), o null. */
+  cliente: string | null;
+  /** Una o dos oraciones, para la tarjeta y Google. */
+  resumen: string;
+  /** "2026-11-20" */
+  fecha: string;
+  /** Qué necesitaba el cliente. */
+  desafio: string;
+  /** Qué se hizo. */
+  solucion: string;
+  resultado: string | null;
+  /** "Next.js", "Spring Boot"... */
+  tecnologias: string[];
+  /** El sitio funcionando, o null. */
+  enlace: string | null;
+  /** Un reel de Instagram o un video de YouTube (link limpio), o null. Ver lib/video.ts. */
+  video: string | null;
+  imagen: string | null;
+  miniatura: string | null;
+  imagenes: string[];
+};

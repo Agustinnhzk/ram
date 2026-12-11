@@ -17,14 +17,17 @@ const secciones = [
 /** Aparece en el menú cuando ya hay al menos un trabajo publicado (antes sería una sección vacía). */
 const TRABAJOS = { href: "/trabajos", texto: "Trabajos" };
 
+/** Siempre: la página tiene contenido aunque todavía no haya proyectos cargados (ADR-022). */
+const SOFTWARE = { href: "/desarrollo-de-software", texto: "Desarrollo de software" };
+
 /**
  * Encabezado de todas las páginas públicas: logo, buscador, cuenta y carrito; debajo, las secciones.
  * Es un componente de servidor: se arma en el servidor y llega al navegador como HTML, sin JavaScript.
  */
 export async function Encabezado() {
   const [taller, trabajos] = await Promise.all([obtenerTaller(), obtenerTrabajos()]);
-  // Después de Servicios: primero lo que hacemos, después los trabajos que lo muestran.
-  const menu = trabajos.length > 0 ? [...secciones.slice(0, 2), TRABAJOS, ...secciones.slice(2)] : secciones;
+  // Después de Servicios: primero lo que hacemos, después los trabajos que lo muestran y al lado el desarrollo de software.
+  const menu = [...secciones.slice(0, 2), ...(trabajos.length > 0 ? [TRABAJOS] : []), SOFTWARE, ...secciones.slice(2)];
 
   return (
     <header className="sticky top-0 z-40 border-b border-borde bg-fondo/90 backdrop-blur">

@@ -11,6 +11,7 @@ import type {
   ModeloDePc,
   Producto,
   Promocion,
+  Proyecto,
   QuienesSomos,
   Resena,
   Taller,
@@ -206,6 +207,37 @@ export async function obtenerSlugsDeTrabajos(): Promise<string[]> {
   return slugs.length ? slugs : ["sin-trabajos"];
 }
 
+/** Los proyectos de software publicados, del más reciente al más viejo (ADR-022). */
+export async function obtenerProyectos(): Promise<Proyecto[]> {
+  "use cache";
+  cacheLife(DATOS_FRESCOS);
+  return desdeLaApi<Proyecto[]>("/api/publico/proyectos");
+}
+
+/** null si no existe o no está publicado. */
+export async function obtenerProyecto(slug: string): Promise<Proyecto | null> {
+  "use cache";
+  cacheLife(DATOS_FRESCOS);
+  return desdeLaApiOpcional<Proyecto>(`/api/publico/proyectos/${encodeURIComponent(slug)}`);
+}
+
+/** Otros proyectos del mismo tipo (o los últimos), para "Otros proyectos". */
+export async function obtenerOtrosProyectos(proyecto: Proyecto, cantidad = 3): Promise<Proyecto[]> {
+  "use cache";
+  cacheLife(DATOS_FRESCOS);
+  const otros = (await obtenerProyectos()).filter((p) => p.slug !== proyecto.slug);
+  const mismoTipo = otros.filter((p) => p.tipo === proyecto.tipo);
+  return [...mismoTipo, ...otros.filter((p) => p.tipo !== proyecto.tipo)].slice(0, cantidad);
+}
+
+/** Next pide al menos un slug para armar las páginas de antemano. */
+export async function obtenerSlugsDeProyectos(): Promise<string[]> {
+  "use cache";
+  cacheLife(DATOS_FRESCOS);
+  const slugs = (await obtenerProyectos()).map((p) => p.slug);
+  return slugs.length ? slugs : ["sin-proyectos"];
+}
+
 /** Futuro: GET /api/publico/servicios (se cargan desde el sistema de gestión). */
 export async function obtenerServicios(): Promise<GrupoDeServicios[]> {
   "use cache";
@@ -263,11 +295,13 @@ export type {
   ModeloDePc,
   Producto,
   Promocion,
+  Proyecto,
   QuienesSomos,
   Resena,
   Servicio,
   Taller,
   TipoComponente,
+  TipoDeProyecto,
   TipoDeTrabajo,
   TipoRam,
   Trabajo,

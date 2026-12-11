@@ -7,6 +7,7 @@ import "@fontsource/barlow/600.css";
 import "./globals.css";
 import { BotonWhatsApp } from "@/components/BotonWhatsApp";
 import { Encabezado } from "@/components/Encabezado";
+import { MedidorDeTrafico } from "@/components/MedidorDeTrafico";
 import { PiePagina } from "@/components/PiePagina";
 import { ScriptEnLinea } from "@/components/ScriptEnLinea";
 import { URL_DEL_SITIO } from "@/lib/sitio";
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </div>
         <PiePagina />
         <BotonWhatsApp />
+        <MedidorDeTrafico />
       </body>
     </html>
   );

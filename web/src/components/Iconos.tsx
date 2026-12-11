@@ -220,3 +220,79 @@ export function IconoEstrella({ className, vacia = false }: Props & { vacia?: bo
     </svg>
   );
 }
+
+export function IconoNavegador({ className }: Props) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} {...base}>
+      <rect x="3" y="4.5" width="18" height="15" rx="2" />
+      <path d="M3 9h18M6.5 6.8h.01M9 6.8h.01M8 13l-2 2 2 2M16 13l2 2-2 2M13.5 12l-3 6" />
+    </svg>
+  );
+}
+
+export function IconoCodigoDeBarras({ className }: Props) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} {...base}>
+      <path d="M3 7V5a1 1 0 0 1 1-1h2M18 4h2a1 1 0 0 1 1 1v2M21 17v2a1 1 0 0 1-1 1h-2M6 20H4a1 1 0 0 1-1-1v-2" />
+      <path d="M7 8v8M10 8v8M12.5 8v8M15 8v8M17 8v8" />
+    </svg>
+  );
+}
+
+export function IconoCalendario({ className }: Props) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} {...base}>
+      <rect x="3.5" y="5" width="17" height="15" rx="2" />
+      <path d="M3.5 9.5h17M8 3v4M16 3v4M8 13h2M12 13h2M8 16.5h2" />
+    </svg>
+  );
+}
+
+export function IconoTablero({ className }: Props) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} {...base}>
+      <rect x="3.5" y="3.5" width="7" height="9" rx="1.2" />
+      <rect x="13.5" y="3.5" width="7" height="5" rx="1.2" />
+      <rect x="13.5" y="11.5" width="7" height="9" rx="1.2" />
+      <rect x="3.5" y="15.5" width="7" height="5" rx="1.2" />
+    </svg>
+  );
+}
+
+export function IconoPersonas({ className }: Props) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} {...base}>
+      <circle cx="9" cy="8" r="3.2" />
+      <path d="M3 19.5c.6-3.3 3-5 6-5s5.4 1.7 6 5M16 5.3a3 3 0 0 1 0 5.6M17.5 14.7c1.9.6 3.1 2.2 3.5 4.8" />
+    </svg>
+  );
+}
+
+export function IconoCelular({ className }: Props) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} {...base}>
+      <rect x="6.5" y="2.5" width="11" height="19" rx="2.2" />
+      <path d="M10.5 18.5h3" />
+    </svg>
+  );
+}
+
+export function IconoConexion({ className }: Props) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} {...base}>
+      <circle cx="5.5" cy="6" r="2.2" />
+      <circle cx="18.5" cy="6" r="2.2" />
+      <circle cx="12" cy="18" r="2.2" />
+      <path d="M7.7 6h8.6M6.6 8l4.3 8M17.4 8l-4.3 8" />
+    </svg>
+  );
+}
+
+export function IconoNube({ className }: Props) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} {...base}>
+      <path d="M7 18.5a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.6A3.8 3.8 0 0 1 17.5 18.5Z" />
+      <path d="m10 14 2-2 2 2M12 12v4.5" />
+    </svg>
+  );
+}

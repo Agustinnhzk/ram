@@ -111,12 +111,18 @@ export default async function Pagina() {
           </h2>
           <p>
             {grupo.descripcion}{" "}
-            <a
-              href={linkWhatsApp(taller.whatsapp, `Hola, quería consultar por ${grupo.titulo.toLowerCase()}.`)}
-              className="text-oro underline underline-offset-4 hover:text-oro-claro"
-            >
-              Escribinos
-            </a>
+            {grupo.slug === "software" ? (
+              <Link href="/desarrollo-de-software" className="text-oro underline underline-offset-4 hover:text-oro-claro">
+                Ver qué desarrollamos
+              </Link>
+            ) : (
+              <a
+                href={linkWhatsApp(taller.whatsapp, `Hola, quería consultar por ${grupo.titulo.toLowerCase()}.`)}
+                className="text-oro underline underline-offset-4 hover:text-oro-claro"
+              >
+                Escribinos
+              </a>
+            )}
           </p>
         </section>
       ))}

@@ -169,3 +169,31 @@ export function IconoEstrella({ className, relleno = false }: Props & { relleno?
     </svg>
   );
 }
+
+export function IconoGrafico({ className }: Props) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} {...base}>
+      <path d="M4 4v16h16" />
+      <path d="m7 15 4-4 3 3 5-6" />
+    </svg>
+  );
+}
+
+export function IconoQr({ className }: Props) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} {...base}>
+      <rect x="4" y="4" width="6" height="6" rx="1" />
+      <rect x="14" y="4" width="6" height="6" rx="1" />
+      <rect x="4" y="14" width="6" height="6" rx="1" />
+      <path d="M14 14h2v2h-2zM18 14h2M14 20h6M20 17v3M17 17h1" />
+    </svg>
+  );
+}
+
+export function IconoCodigo({ className }: Props) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} {...base}>
+      <path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14" />
+    </svg>
+  );
+}

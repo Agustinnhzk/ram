@@ -115,7 +115,7 @@ export const gruposDeServicios: GrupoDeServicios[] = [
   {
     slug: "software",
     titulo: "Desarrollo de software",
-    descripcion: "También desarrollamos software a medida. Si tenés una idea, contanos.",
+    descripcion: "También diseñamos sitios web y desarrollamos sistemas de gestión, tiendas online, puntos de venta y apps a medida.",
     ventajas: [],
     destacado: false,
     servicios: [],

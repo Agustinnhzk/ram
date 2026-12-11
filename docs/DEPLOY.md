@@ -1,6 +1,6 @@
 # Subir RAM a internet
 
-Esto es lo que hice para poner RAM online en un Cloud Server de DonWeb con el dominio `ramtecnologias.com.ar`. Sirve igual para cualquier VPS con Ubuntu y Docker (Hostinger, Oracle Cloud, etc.).
+Esto es lo que hice para poner RAM online en un Cloud Server de DonWeb con el dominio `ramreparaciones.com.ar`. Sirve igual para cualquier VPS con Ubuntu y Docker (Hostinger, Oracle Cloud, etc.).
 
 ## Cómo queda armado
 
@@ -8,10 +8,10 @@ Todo corre en un solo servidor con Docker. Lo único que da a internet es Caddy,
 
 ```
 internet ──HTTPS──▶ Caddy (puertos 80 y 443)
-                      ├── ramtecnologias.com.ar          → tienda (Next)
+                      ├── ramreparaciones.com.ar          → tienda (Next)
                       │      └── /api/...                → backend (Spring)
-                      ├── www.ramtecnologias.com.ar      → redirige a la de arriba
-                      └── sistema.ramtecnologias.com.ar  → sistema de gestión (archivos estáticos)
+                      ├── www.ramreparaciones.com.ar      → redirige a la de arriba
+                      └── sistema.ramreparaciones.com.ar  → sistema de gestión (archivos estáticos)
                              └── /api/...                → backend (Spring)
 
 backend ──▶ PostgreSQL   (los dos solo se ven desde adentro del servidor)
@@ -48,7 +48,7 @@ Más los `Dockerfile` de `backend/` y `web/`. El `.env` y el `application.yml` d
 
 ## 2. Apuntar el dominio al servidor
 
-En DonWeb → Dominios → `ramtecnologias.com.ar` → zona DNS, creá tres registros tipo **A**, todos con la IP del servidor:
+En DonWeb → Dominios → `ramreparaciones.com.ar` → zona DNS, creá tres registros tipo **A**, todos con la IP del servidor:
 
 | Tipo | Nombre | Valor |
 | --- | --- | --- |
@@ -59,8 +59,8 @@ En DonWeb → Dominios → `ramtecnologias.com.ar` → zona DNS, creá tres regi
 Puede tardar desde minutos hasta unas horas. Para ver si ya está, en tu compu (PowerShell):
 
 ```
-nslookup ramtecnologias.com.ar
-nslookup sistema.ramtecnologias.com.ar
+nslookup ramreparaciones.com.ar
+nslookup sistema.ramreparaciones.com.ar
 ```
 
 Cuando las dos respuestas muestran la IP del servidor, seguís. Si arrancás antes, Caddy no puede sacar los certificados (ver "Si algo no anda").
@@ -85,8 +85,8 @@ apt update && apt upgrade -y
 fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
 echo '/swapfile none swap sw 0 0' >> /etc/fstab
 
-# Firewall: solo SSH y web
-ufw allow OpenSSH && ufw allow 80/tcp && ufw allow 443 && ufw --force enable
+# Firewall: en DonWeb se maneja desde el panel (Firewall del Cloud Server: SSH, 80 y 443).
+# NO activar ufw: SSH está en un puerto propio (5165) y ufw te puede dejar afuera.
 
 # Ver que Docker esté (viene instalado con la plantilla)
 docker compose version
@@ -154,10 +154,10 @@ docker compose logs -f backend
 Cuando aparece una línea con `Started RamApplication`, salí con `Ctrl+C` y cargá el dominio del taller (esto es una sola vez):
 
 ```bash
-docker compose exec db psql -U ram ram -c "INSERT INTO talleres_dominios (dominio, taller_id) VALUES ('ramtecnologias.com.ar', '00000000-0000-0000-0000-000000000001');"
+docker compose exec db psql -U ram ram -c "INSERT INTO talleres_dominios (dominio, taller_id) VALUES ('ramreparaciones.com.ar', '00000000-0000-0000-0000-000000000001');"
 ```
 
-Esto le dice al backend que `ramtecnologias.com.ar` es el taller RAM (ADR-002). Hasta que no lo hacés, la tienda se queda esperando.
+Esto le dice al backend que `ramreparaciones.com.ar` es el taller RAM (ADR-002). Hasta que no lo hacés, la tienda se queda esperando.
 
 Después mirá la tienda:
 
@@ -169,9 +169,9 @@ Va a decir "Backend listo. Compilando la tienda..." y al rato `Ready`. Ahí ya e
 
 ## 8. Probar
 
-- https://ramtecnologias.com.ar → la tienda, con el candadito.
-- https://www.ramtecnologias.com.ar → te manda a la de arriba.
-- https://sistema.ramtecnologias.com.ar → el login del sistema. Entrás con el correo y la clave del `application.yml`.
+- https://ramreparaciones.com.ar → la tienda, con el candadito.
+- https://www.ramreparaciones.com.ar → te manda a la de arriba.
+- https://sistema.ramreparaciones.com.ar → el login del sistema. Entrás con el correo y la clave del `application.yml`.
 - Cargá un producto en el sistema y fijate que aparezca en la tienda (tarda hasta 30 segundos).
 - Hacé un pedido de prueba y después borralo desde el sistema (ADR-016).
 
@@ -217,12 +217,42 @@ Baja lo nuevo, recompila lo que cambió y reinicia. La tienda tarda uno o dos mi
 
 ## 11. El mail (cuando lo tenga)
 
-1. Crear la casilla (`reparaciones@ramtecnologias.com.ar`) en DonWeb.
+1. Crear la casilla (`reparaciones@ramreparaciones.com.ar`) en DonWeb.
 2. En la zona DNS, cargar los registros **SPF, DKIM y DMARC** que te indique DonWeb. Sin eso los mails caen en spam.
 3. En el servidor, descomentar el bloque `spring.mail` de `deploy/application.yml` con los datos SMTP, y en `ram.correo.destino-del-taller` poner el mail nuevo.
 4. `docker compose restart backend`.
-5. En `web/src/lib/api/datos-de-ejemplo.ts`, `correo: "reparaciones@ramtecnologias.com.ar"`, y actualizar.
+5. En `web/src/lib/api/datos-de-ejemplo.ts`, `correo: "reparaciones@ramreparaciones.com.ar"`, y actualizar.
 6. Probar "olvidé mi contraseña" y un pedido: que lleguen los mails.
+
+## 12. Medir el tráfico (ADR-021)
+
+La tienda cuenta sola de dónde llega la gente y cuántos tocan WhatsApp. Se ve en el sistema, en **Tráfico** (solo el dueño).
+No hay nada que configurar: las tablas y los códigos se crean solos al actualizar (migración V20).
+
+**Links con fuente.** Cualquier link a la tienda puede llevar `?ref=nombre` (minúsculas, sin espacios):
+`https://ramreparaciones.com.ar/?ref=folleto`. La visita se cuenta como "folleto".
+
+**QR y links cortos.** `https://ramreparaciones.com.ar/q/codigo` cuenta el escaneo y lleva a una página de la tienda o a
+un chat de WhatsApp. El destino se cambia en el sistema (**Códigos QR**) sin reimprimir. Vienen cargados:
+
+| Código | Para | Lleva a |
+| --- | --- | --- |
+| `blanco` | Folleto en blanco y negro | WhatsApp con "¡Hola! Vi el folleto de RAM y quiero consultar por..." |
+| `mostrador` | Cartel del mostrador | Inicio |
+| `st-alarma` | Sticker de alarmas | Inicio |
+| `st-promo` | Sticker de promoción | Inicio |
+| `ig` | Bio de Instagram | Inicio |
+| `wa` | Perfil, estados y catálogo de WhatsApp | Inicio |
+
+**Probar después de actualizar** (desde el celular, con datos móviles o el wifi de tu casa):
+
+1. `https://ramreparaciones.com.ar/q/blanco` → abre WhatsApp con el mensaje escrito.
+2. `https://ramreparaciones.com.ar/q/mostrador` → abre el inicio de la tienda. Tocá un botón de WhatsApp.
+3. `https://ramreparaciones.com.ar/?ref=prueba` en otra pestaña.
+4. En el sistema, Tráfico → Hoy: "Folleto en blanco y negro" con 1 escaneo y 1 clic, "Cartel del mostrador" con
+   1 escaneo y 1 clic, y "prueba" con 1 visita.
+
+Si escaneás el mismo QR dos veces seguidas, cuenta una sola (a propósito: así no se inflan los números).
 
 ---
 
@@ -246,7 +276,7 @@ Todos parado en `/root/ram/deploy`:
 
 - **El navegador dice que el sitio no es seguro / no hay certificado**: el DNS todavía no apuntaba al servidor cuando arrancó Caddy, o el puerto 80 está cerrado. Revisá el paso 2 y el firewall, y `docker compose restart proxy`. Mirá `docker compose logs proxy`.
 - **"502 Bad Gateway" en la tienda**: la tienda se está compilando. Esperá y mirá `docker compose logs -f web`.
-- **La tienda dice "El backend responde pero no reconoce ramtecnologias.com.ar"**: falta el `INSERT` del paso 7.
+- **La tienda dice "El backend responde pero no reconoce ramreparaciones.com.ar"**: falta el `INSERT` del paso 7.
 - **El backend no arranca y habla de `schema validation`**: falta alguna migración en el repo. Fijate que esté todo pusheado.
 - **El backend dice que no encuentra un bean (`required a bean of type ...`)**: el `.gitignore` sigue con `config/` sin la barra (paso 0).
 - **`/bin/sh^M: not found` o `mvnw: not found`**: los scripts tienen fin de línea de Windows. El `.gitattributes` lo evita; si pasó igual, `git add --renormalize .` en tu compu, commit y push.

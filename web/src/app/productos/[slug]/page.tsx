@@ -11,7 +11,7 @@ import { PrecioConOferta } from "@/components/PrecioConOferta";
 import { TarjetaProducto } from "@/components/TarjetaProducto";
 import { obtenerCategorias, obtenerInstalaciones, obtenerProducto, obtenerRelacionados, obtenerSlugsDeProductos, obtenerTaller } from "@/lib/api";
 import { urlDelCatalogo } from "@/lib/catalogo";
-import { urlCompleta } from "@/lib/sitio";
+import { urlCompleta, urlParaCompartir } from "@/lib/sitio";
 import { linkWhatsApp } from "@/lib/whatsapp";
 
 /**
@@ -161,7 +161,7 @@ export default async function Pagina({ params }: PageProps<"/productos/[slug]">)
           {categoria?.conInstalacion && (
             <CotizarInstalacion
               producto={producto.nombre}
-              enlace={urlCompleta(`/productos/${producto.slug}`)}
+              enlace={urlParaCompartir(`/productos/${producto.slug}`)}
               whatsapp={taller.whatsapp}
               ciudad={taller.ciudad}
               // Una categoría recién marcada "se instala" y todavía sin configurar: preguntas generales, sin precio.

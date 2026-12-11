@@ -2,9 +2,9 @@ import type { ComponentType } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router";
 import { NOMBRE_DEL_ROL, useCerrarSesion, useSesion } from "../api/sesion";
 import { BotonTema } from "./BotonTema";
-import { IconoCaja, IconoCamara, IconoCarrito, IconoEstrella, IconoMegafono, IconoPc, IconoProductos, IconoEtiqueta, IconoHerramienta, IconoInicio, IconoPersonas, IconoReloj, IconoSalir, IconoUbicacion } from "./Iconos";
+import { IconoCaja, IconoCamara, IconoCarrito, IconoCodigo, IconoEstrella, IconoMegafono, IconoPc, IconoProductos, IconoEtiqueta, IconoGrafico, IconoHerramienta, IconoQr, IconoInicio, IconoPersonas, IconoReloj, IconoSalir, IconoUbicacion } from "./Iconos";
 
-type Seccion = { texto: string; Icono: ComponentType<{ className?: string }>; ruta?: string };
+type Seccion = { texto: string; Icono: ComponentType<{ className?: string }>; ruta?: string; soloDueno?: boolean };
 
 /** Las secciones del sistema. Las que no tienen ruta todavía no existen: se muestran como "Próximamente". */
 const SECCIONES: Seccion[] = [
@@ -16,7 +16,10 @@ const SECCIONES: Seccion[] = [
   { texto: "Promociones", Icono: IconoMegafono, ruta: "/promociones" },
   { texto: "Armá tu PC", Icono: IconoPc, ruta: "/arma-tu-pc" },
   { texto: "Trabajos", Icono: IconoUbicacion, ruta: "/trabajos" },
+  { texto: "Proyectos de software", Icono: IconoCodigo, ruta: "/proyectos" },
   { texto: "Reseñas", Icono: IconoEstrella, ruta: "/resenas" },
+  { texto: "Tráfico", Icono: IconoGrafico, ruta: "/trafico", soloDueno: true },
+  { texto: "Códigos QR", Icono: IconoQr, ruta: "/codigos-qr", soloDueno: true },
   { texto: "Clientes", Icono: IconoPersonas, ruta: "/clientes" },
   { texto: "Stock", Icono: IconoCaja, ruta: "/stock" },
   { texto: "Instalaciones", Icono: IconoCamara, ruta: "/instalaciones" },
@@ -58,7 +61,7 @@ export function Marco() {
 
         <nav aria-label="Secciones del sistema" className="overflow-x-auto px-2 pb-2 lg:flex-1 lg:px-3">
           <ul className="flex gap-1 lg:flex-col">
-            {SECCIONES.map(({ texto, Icono, ruta }) => (
+            {SECCIONES.filter((s) => !s.soloDueno || sesion?.rol === "DUENO").map(({ texto, Icono, ruta }) => (
               <li key={texto} className="shrink-0">
                 {ruta ? (
                   <NavLink

@@ -36,7 +36,7 @@ import {
 } from "@/lib/arma-tu-pc";
 import { formatearPrecio } from "@/lib/formato";
 import { esImagenDeLaApi } from "@/lib/imagenes";
-import { urlCompleta } from "@/lib/sitio";
+import { urlParaCompartir } from "@/lib/sitio";
 import { linkWhatsApp } from "@/lib/whatsapp";
 
 /** Las partes de la pantalla de Armá tu PC. Todas son de servidor: llegan como HTML, sin JavaScript. */
@@ -405,7 +405,7 @@ export function Resumen({ armado, whatsapp, precioArmado }: { armado: Armado; wh
     "",
     conArmado ? `Con armado y prueba (${precioOConsultar(precioArmado)})` : "Solo los componentes, sin armado",
     `Total: ${precioOConsultar(total)}`,
-    `Link: ${urlCompleta(enlace)}`,
+    `Link: ${urlParaCompartir(enlace)}`,
   ].join("\n");
   const sePuedeComprar = revision.lista && total !== null;
 

@@ -1,23 +1,29 @@
 import type { MetadataRoute } from "next";
-import { obtenerCategorias, obtenerSlugsDeProductos, obtenerTrabajos } from "@/lib/api";
+import { obtenerCategorias, obtenerProyectos, obtenerSlugsDeProductos, obtenerTrabajos } from "@/lib/api";
 import { urlDelCatalogo } from "@/lib/catalogo";
 import { urlCompleta } from "@/lib/sitio";
 
 /**
  * /sitemap.xml: la lista de páginas que queremos que Google encuentre.
  *
- * Van las páginas públicas, las categorías del catálogo, cada producto publicado y cada trabajo realizado
- * publicado (salen de la API, así que uno nuevo entra solo). No van las páginas con robots: { index: false }
+ * Van las páginas públicas, las categorías del catálogo, cada producto publicado, cada trabajo realizado
+ * publicado y cada proyecto de software publicado (salen de la API, así que uno nuevo entra solo). No van las páginas con robots: { index: false }
  * (carrito, checkout, cuenta, seguimiento).
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [categorias, slugs, trabajos] = await Promise.all([obtenerCategorias(), obtenerSlugsDeProductos(), obtenerTrabajos()]);
+  const [categorias, slugs, trabajos, proyectos] = await Promise.all([
+    obtenerCategorias(),
+    obtenerSlugsDeProductos(),
+    obtenerTrabajos(),
+    obtenerProyectos(),
+  ]);
 
   const fijas: MetadataRoute.Sitemap = [
     { url: urlCompleta("/"), changeFrequency: "weekly", priority: 1 },
     { url: urlCompleta("/servicios"), changeFrequency: "monthly", priority: 0.9 },
     { url: urlCompleta("/productos"), changeFrequency: "daily", priority: 0.9 },
     { url: urlCompleta("/arma-tu-pc"), changeFrequency: "weekly", priority: 0.8 },
+    { url: urlCompleta("/desarrollo-de-software"), changeFrequency: "monthly", priority: 0.8 },
     { url: urlCompleta("/quienes-somos"), changeFrequency: "yearly", priority: 0.6 },
     { url: urlCompleta("/trabaja-con-nosotros"), changeFrequency: "yearly", priority: 0.4 },
   ];
@@ -41,5 +47,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ]
     : [];
 
-  return [...fijas, ...deCategorias, ...deProductos, ...deTrabajos];
+  // Los proyectos de software (ADR-022): /desarrollo-de-software ya está en las fijas.
+  const deProyectos: MetadataRoute.Sitemap = proyectos.map((p) => ({
+    url: urlCompleta(`/desarrollo-de-software/${p.slug}`),
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+    lastModified: p.fecha,
+  }));
+
+  return [...fijas, ...deCategorias, ...deProductos, ...deTrabajos, ...deProyectos];
 }

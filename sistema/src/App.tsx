@@ -22,8 +22,12 @@ import { NuevoIngreso } from "./paginas/reparaciones/NuevoIngreso";
 import { Stock } from "./paginas/stock/Stock";
 import { ArmaTuPc } from "./paginas/ArmaTuPc";
 import { Resenas } from "./paginas/Resenas";
+import { CodigosQr } from "./paginas/CodigosQr";
+import { Trafico } from "./paginas/Trafico";
 import { Formulario as FormularioDeTrabajo } from "./paginas/trabajos/Formulario";
 import { Listado as ListadoDeTrabajos } from "./paginas/trabajos/Listado";
+import { Formulario as FormularioDeProyecto } from "./paginas/proyectos/Formulario";
+import { Listado as ListadoDeProyectos } from "./paginas/proyectos/Listado";
 
 /**
  * Las pantallas del sistema. Todo lo que está adentro de <RutaProtegida> necesita login;
@@ -47,7 +51,12 @@ export function App() {
           <Route path="trabajos" element={<ListadoDeTrabajos />} />
           <Route path="trabajos/nuevo" element={<FormularioDeTrabajo />} />
           <Route path="trabajos/:id" element={<FormularioDeTrabajo />} />
+          <Route path="proyectos" element={<ListadoDeProyectos />} />
+          <Route path="proyectos/nuevo" element={<FormularioDeProyecto />} />
+          <Route path="proyectos/:id" element={<FormularioDeProyecto />} />
           <Route path="resenas" element={<Resenas />} />
+          <Route path="trafico" element={<Trafico />} />
+          <Route path="codigos-qr" element={<CodigosQr />} />
           <Route path="pedidos" element={<ListadoDePedidos />} />
           <Route path="pedidos/:id" element={<DetalleDePedido />} />
           <Route path="reparaciones" element={<Listado />} />

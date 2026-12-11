@@ -55,7 +55,9 @@ class SeguridadConfig {
                         // El seguimiento de reparaciones (ADR-009) y los formularios de "Trabajá con nosotros" (ADR-010)
                         // no usan la sesión de nadie: CSRF protege acciones hechas "en nombre" de alguien logueado, y acá
                         // no hay nadie. Pedir el token solo complicaría las páginas. Cada uno tiene su propio límite.
-                        .ignoringRequestMatchers("/api/publico/seguimiento", "/api/publico/contactos/**")
+                        // Lo mismo la medición de tráfico (ADR-021): anónima, y el clic de WhatsApp sale con sendBeacon,
+                        // que no puede mandar el header.
+                        .ignoringRequestMatchers("/api/publico/seguimiento", "/api/publico/contactos/**", "/api/publico/trafico/**")
                         .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
                         .csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler()))
                 // Es una API: sin sesión responde 401, no redirige a una página de login.

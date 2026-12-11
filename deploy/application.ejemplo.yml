@@ -18,7 +18,7 @@ ram:
 #  mail:
 #    host: el-servidor-smtp-que-te-den
 #    port: 587
-#    username: reparaciones@ramtecnologias.com.ar
+#    username: reparaciones@ramreparaciones.com.ar
 #    password: "la-clave-del-mail"
 #    properties:
 #      mail.smtp.auth: true

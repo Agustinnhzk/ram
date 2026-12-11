@@ -1,9 +1,9 @@
 # Caddy saca y renueva solo los certificados HTTPS (Let's Encrypt) de los tres dominios.
-# {$DOMINIO} viene del archivo .env (por ejemplo ramtecnologias.com.ar).
+# {$DOMINIO} viene del archivo .env (por ejemplo ramreparaciones.com.ar).
 #
-#   ramtecnologias.com.ar          → tienda (Next) ; /api → backend
-#   www.ramtecnologias.com.ar      → redirige al de arriba
-#   sistema.ramtecnologias.com.ar  → sistema de gestión ; /api → backend
+#   ramreparaciones.com.ar          → tienda (Next) ; /api → backend
+#   www.ramreparaciones.com.ar      → redirige al de arriba
+#   sistema.ramreparaciones.com.ar  → sistema de gestión ; /api → backend
 #
 # Caddy le pasa al backend el dominio original (Host) y la IP real del cliente (X-Forwarded-For):
 # con eso Spring sabe de qué taller es cada pedido (ADR-002) y el límite de intentos ve la IP verdadera.
